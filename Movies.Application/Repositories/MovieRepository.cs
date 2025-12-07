@@ -94,10 +94,20 @@ namespace Movies.Application.Repositories
 			return movie;
 		}
 
-        public async Task<IEnumerable<Movie>> GetAllAsync(Guid? userid = default, CancellationToken token = default)
+        public async Task<IEnumerable<Movie>> GetAllAsync(GetAllMoviesOptions options, CancellationToken token = default)
         {
             using var connection = await _dbConnectionFactory.CreateConnectionAsync(token);
-            var result = await connection.QueryAsync(new CommandDefinition("""
+
+            var orderClause = string.Empty;
+            if (options.SortField is not null)
+            {
+                orderClause = $"""
+                , m.{options.SortField}
+                order by m.{options.SortField} {(options.SortOrder == SortOrder.Ascending ? "asc" : "desc" )}
+                """;
+            }
+            
+            var result = await connection.QueryAsync(new CommandDefinition($"""
                 select m.*,
                 string_agg(distinct g.name, ',') as genres,
                 round(avg(r.rating), 1) as rating,
@@ -106,9 +116,17 @@ namespace Movies.Application.Repositories
                 left join genres g on m.id = g.movieid
                 left join ratings r on m.id = r.movieid
                 left join ratings myr on m.id = myr.movieid
-                and myr.userid = @userid
-                group by id, userrating
-                """, new {userid}, cancellationToken: token));
+                and myr.userid = @userId
+                where (@title is null or m.title like ('%' || @title || '%'))
+                and (@yearofrelease is null or m.yearofrelease = @yearofrelease)
+                group by id, userrating {orderClause}
+                """, new 
+                {
+                    userId = options.UserId,
+                    title = options.Title,
+                    yearofrelease = options.YearOfRelease
+
+                }, cancellationToken: token));
 
             return result.Select(x => new Movie
             {
