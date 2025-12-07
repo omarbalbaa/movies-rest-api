@@ -28,11 +28,15 @@ public static class ContractMapping
 			Genres = movie.Genres
 		};
 	}
-	public static MoviesResponse MapToResponse(this IEnumerable<Movie> movies)
+	public static MoviesResponse MapToResponse(this IEnumerable<Movie> movies,
+	int page, int pageSize, int totalCount)
 	{
 		return new MoviesResponse
 		{
-			items = movies.Select(MapToResponse)
+			items = movies.Select(MapToResponse),
+			Page = page,
+			PageSize = pageSize,
+			Total = totalCount
 		};		
 	}
 	public static Movie MapToMovie(this UpdateMovieRequest request, Guid id)
@@ -62,7 +66,9 @@ public static class ContractMapping
 			YearOfRelease = request.Year,
 			SortField = request.SortBy?.Trim('+', '-'),
 			SortOrder = request.SortBy is null ? SortOrder.Unsorted :
-			request.SortBy.StartsWith('-') ? SortOrder.Descending : SortOrder.Ascending
+				request.SortBy.StartsWith('-') ? SortOrder.Descending : SortOrder.Ascending,
+			Page = request.Page,
+			PageSize = request.PageSize
         };
     }
 
