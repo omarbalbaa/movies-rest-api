@@ -40,8 +40,8 @@ builder.Services.AddAuthorization(x =>
 
     x.AddPolicy(AuthConstants.TrustedMemberPolicyName,
     p => p.RequireAssertion(c =>
-    c.User.HasClaim(m => m is {Type: AuthConstants.AdminUserClaimName, Value: "true"}) ||
-    c.User.HasClaim(m => m is {Type: AuthConstants.TrustedMemberClaimName, Value: "true"})));
+    c.User.HasClaim(m => m is { Type: AuthConstants.AdminUserClaimName, Value: "true" }) ||
+    c.User.HasClaim(m => m is { Type: AuthConstants.TrustedMemberClaimName, Value: "true" })));
 });
 
 builder.Services.AddApiVersioning(x =>
@@ -52,6 +52,15 @@ builder.Services.AddApiVersioning(x =>
     x.ApiVersionReader = new MediaTypeApiVersionReader("api-version");
 }).AddMvc();
 
+// builder.Services.AddResponseCaching();
+builder.Services.AddOutputCache(x =>
+{
+    x.AddBasePolicy(c => c.Cache());
+    x.AddPolicy("MovieCache", c => c.Cache()
+        .Expire(TimeSpan.FromMinutes(1))
+        .SetVaryByQuery(new[] { "title", "year", "sortBy", "page", "pageSize" })
+        .Tag("movies"));
+});
 
 builder.Services.AddControllers();
 
@@ -78,6 +87,10 @@ app.MapHealthChecks("_health");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+
+// app.UseCors(); // MUST BE BEFORE CACHING
+// app.UseResponseCaching();
+app.UseOutputCache();
 
 app.UseMiddleware<ValidationMappingMiddleware>();
 
