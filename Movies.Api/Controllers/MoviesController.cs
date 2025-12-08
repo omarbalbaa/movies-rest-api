@@ -33,7 +33,8 @@ public class MoviesController : ControllerBase
         var movie = request.MapToMovie();
         await _movieService.CreateAsync(movie, token);
         await _outputCacheStore.EvictByTagAsync("movies", token);
-        return CreatedAtAction(nameof(Get), new { idOrSlug = movie.Id}, movie);
+        var response = movie.MapToResponse();
+        return CreatedAtAction(nameof(Get), new { idOrSlug = movie.Id}, response);
     }
 
     [HttpGet(ApiEndpoints.Movies.Get)]
@@ -69,8 +70,9 @@ public class MoviesController : ControllerBase
         var options = request.MapToOptions().WithUser(userId);
         var movies = await _movieService.GetAllAsync(options, token);
         var movieCount = await _movieService.GetCountAsync(options.Title, options.YearOfRelease, token);
-        var moviesResponse = movies.MapToResponse(request.Page, request.PageSize, movieCount);
-        return Ok(moviesResponse);
+        // var moviesResponse = movies.MapToResponse(request.Page, request.PageSize, movieCount);
+        // return Ok(moviesResponse); // needed if not using minimal api
+        return Ok();
     }
 
     [Authorize(AuthConstants.TrustedMemberPolicyName)]
