@@ -2,4 +2,6 @@
   <Project Path="Movies.Api/Movies.Api.csproj" />
   <Project Path="Movies.Application/Movies.Application.csproj" />
   <Project Path="Movies.Contracts/Movies.Contracts.csproj" />
+  <Project Path="Movies.Api.Sdk/Movies.Api.Sdk.csproj" />
+  <Project Path="Movies.Api.Sdk.Consumer/Movies.Api.Sdk.Consumer.csproj" />
 </Solution>
