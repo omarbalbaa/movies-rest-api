@@ -177,6 +177,10 @@ public class MovieRepository : IMovieRepository
                 delete from genres where movieid = @id
                 """, new { id }, cancellationToken: token));
 
+        await connection.ExecuteAsync(new CommandDefinition("""
+                delete from ratings where movieid = @id
+                """, new { id }, cancellationToken: token));
+
         var result = await connection.ExecuteAsync(new CommandDefinition("""
                 delete from movies where id = @id
                 """, new { id }, cancellationToken: token));
