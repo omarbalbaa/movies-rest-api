@@ -1,8 +1,10 @@
 {
 	"info": {
-		"_postman_id": "2511dd93-6f86-4b2e-b079-e5a7b779e3c4",
+		"_postman_id": "e850ad1b-457a-4ee4-8547-2dc40ae1aafc",
 		"name": "REST API Course",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "50507870",
+		"_collection_link": "https://omarbalbaa-7946255.postman.co/workspace/Balbaa's-Team's-Workspace~f55f4920-6b33-4853-89e9-716527ef79e2/collection/50507870-e850ad1b-457a-4ee4-8547-2dc40ae1aafc?action=share&source=collection_link&creator=50507870"
 	},
 	"item": [
 		{
@@ -15,24 +17,14 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"userid\": \"d8566de3-b1a6-4a9b-b842-8e3887a82e41\",\r\n    \"email\": \"nick@nickchapsas.com\",\r\n    \"customClaims\": {\r\n         \"admin\": true,\r\n         \"trusted_member\": true\r\n    }\r\n}",
+							"raw": "{\r\n    \"userid\": \"d8566de3-b1a6-4a9b-b842-8e3887a82e42\",\r\n    \"email\": \"nick@nickchapsas.com\",\r\n    \"customClaims\": {\r\n         \"admin\": true,\r\n         \"trusted_member\": true\r\n    }\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "https://localhost:5003/token",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5003",
-							"path": [
-								"token"
-							]
-						}
+						"url": "{{identity-base}}/token"
 					},
 					"response": []
 				}
@@ -45,31 +37,23 @@
 					"name": "Create movie",
 					"request": {
 						"auth": {
-							"type": "noauth"
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyYTczOTZiMC1hOTk3LTRkMTYtYTY1Ny1jNmQ2N2E0NjIwODYiLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDIiLCJhZG1pbiI6dHJ1ZSwidHJ1c3RlZF9tZW1iZXIiOnRydWUsIm5iZiI6MTc2NTIzMDEyNSwiZXhwIjoxNzY1MjU4OTI1LCJpYXQiOjE3NjUyMzAxMjUsImlzcyI6Imh0dHBzOi8vaWQubmlja2NoYXBzYXMuY29tIiwiYXVkIjoiaHR0cHM6Ly9tb3ZpZXMubmlja2NoYXBzYXMuY29tIn0.IchKx8DN10UpBsFhzvuSP1UBoOJQHukPd3KqePjRSjI"
+							}
 						},
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n   \"Title\": \"Nick the Greek\",\r\n    \"YearOfRelease\": 2023,\r\n    \"Genres\": [\r\n      \"Comedy\"\r\n    ]\r\n}",
+							"raw": "{\r\n   \"Title\": \"Ibrahim Al Abyad\",\r\n    \"YearOfRelease\": 2009,\r\n    \"Genres\": [\r\n      \"Action\"\r\n    ]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "https://localhost:5001/api/movies",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5001",
-							"path": [
-								"api",
-								"movies"
-							]
-						}
+						"url": "{{base}}/api/movies"
 					},
 					"response": []
 				},
@@ -77,43 +61,33 @@
 					"name": "Get movie",
 					"request": {
 						"auth": {
-							"type": "noauth"
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkNjM3YmJmYi0wYTE4LTQwYjktYjBkZi1lYTQ4MDkyNGY1ZTEiLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDIiLCJhZG1pbiI6dHJ1ZSwidHJ1c3RlZF9tZW1iZXIiOnRydWUsIm5iZiI6MTc2NTI3MDM1NiwiZXhwIjoxNzY1Mjk5MTU2LCJpYXQiOjE3NjUyNzAzNTYsImlzcyI6Imh0dHBzOi8vaWQubmlja2NoYXBzYXMuY29tIiwiYXVkIjoiaHR0cHM6Ly9tb3ZpZXMubmlja2NoYXBzYXMuY29tIn0.Q1dceslTI1xL1GfCtBajq787FbEDPSRoS3ik2QH-wg0"
+							}
 						},
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "https://localhost:5001/api/movies/",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5001",
-							"path": [
-								"api",
-								"movies",
-								""
-							]
-						}
+						"url": "{{base}}/api/movies/tom-and-jerry-1999"
 					},
 					"response": []
 				},
 				{
 					"name": "Get all movies",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "https://localhost:5001/api/movies",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5001",
-							"path": [
-								"api",
-								"movies"
-							]
-						}
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": "{{base}}/api/movies/"
 					},
 					"response": []
 				},
@@ -121,32 +95,23 @@
 					"name": "Update movie",
 					"request": {
 						"auth": {
-							"type": "noauth"
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJjN2E5MDg2Ny1mNGE0LTQ3NzYtYmY5My03ZGEwNzcyMmZhNjYiLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDIiLCJhZG1pbiI6dHJ1ZSwidHJ1c3RlZF9tZW1iZXIiOnRydWUsIm5iZiI6MTc2NTE5NzQyNCwiZXhwIjoxNzY1MjI2MjI0LCJpYXQiOjE3NjUxOTc0MjQsImlzcyI6Imh0dHBzOi8vaWQubmlja2NoYXBzYXMuY29tIiwiYXVkIjoiaHR0cHM6Ly9tb3ZpZXMubmlja2NoYXBzYXMuY29tIn0.J9mwcUkNrFX39HOYSyVqKmfk_5zC9evpnoLATVTjSvQ"
+							}
 						},
 						"method": "PUT",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n   \"Title\": \"Nick the Greek\",\r\n    \"YearOfRelease\": 2023,\r\n    \"Genres\": [\r\n      \"Comedy\",\r\n      \"Action\"\r\n    ]\r\n}",
+							"raw": "{\r\n   \"Title\": \"Batman\",\r\n    \"YearOfRelease\": 1820,\r\n    \"Genres\": [\r\n      \"Superhero\",\r\n      \"Action\"\r\n    ]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "https://localhost:5001/api/movies/{id}",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5001",
-							"path": [
-								"api",
-								"movies",
-								"{id}"
-							]
-						}
+						"url": "{{base}}/api/movies/81e6586b-31bc-47df-8639-31dd92ce6c97"
 					},
 					"response": []
 				},
@@ -154,23 +119,20 @@
 					"name": "Delete movie",
 					"request": {
 						"auth": {
-							"type": "noauth"
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkNjM3YmJmYi0wYTE4LTQwYjktYjBkZi1lYTQ4MDkyNGY1ZTEiLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDIiLCJhZG1pbiI6dHJ1ZSwidHJ1c3RlZF9tZW1iZXIiOnRydWUsIm5iZiI6MTc2NTI3MDM1NiwiZXhwIjoxNzY1Mjk5MTU2LCJpYXQiOjE3NjUyNzAzNTYsImlzcyI6Imh0dHBzOi8vaWQubmlja2NoYXBzYXMuY29tIiwiYXVkIjoiaHR0cHM6Ly9tb3ZpZXMubmlja2NoYXBzYXMuY29tIn0.Q1dceslTI1xL1GfCtBajq787FbEDPSRoS3ik2QH-wg0"
+							}
 						},
 						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "https://localhost:5001/api/movies/{id}",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5001",
-							"path": [
-								"api",
-								"movies",
-								"{id}"
-							]
-						}
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"url": "{{base}}/api/movies/ac38a8c1-f074-497b-b79a-5d4ce68b2cbb"
 					},
 					"response": []
 				}
@@ -183,13 +145,23 @@
 					"name": "Rate movie",
 					"request": {
 						"auth": {
-							"type": "noauth"
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkNjM3YmJmYi0wYTE4LTQwYjktYjBkZi1lYTQ4MDkyNGY1ZTEiLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDIiLCJhZG1pbiI6dHJ1ZSwidHJ1c3RlZF9tZW1iZXIiOnRydWUsIm5iZiI6MTc2NTI3MDM1NiwiZXhwIjoxNzY1Mjk5MTU2LCJpYXQiOjE3NjUyNzAzNTYsImlzcyI6Imh0dHBzOi8vaWQubmlja2NoYXBzYXMuY29tIiwiYXVkIjoiaHR0cHM6Ly9tb3ZpZXMubmlja2NoYXBzYXMuY29tIn0.Q1dceslTI1xL1GfCtBajq787FbEDPSRoS3ik2QH-wg0"
+							}
 						},
 						"method": "PUT",
-						"header": [],
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"rating\": 5\r\n}",
+							"raw": "{\r\n    \"rating\":5\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -197,17 +169,22 @@
 							}
 						},
 						"url": {
-							"raw": "https://localhost:5001/api/movies/{id}/ratings",
-							"protocol": "https",
+							"raw": "{{base}}/api/movies/9f43efd5-4d6a-4577-a226-20d7fcaed2d9/ratings",
 							"host": [
-								"localhost"
+								"{{base}}"
 							],
-							"port": "5001",
 							"path": [
 								"api",
 								"movies",
-								"{id}",
+								"9f43efd5-4d6a-4577-a226-20d7fcaed2d9",
 								"ratings"
+							],
+							"query": [
+								{
+									"key": null,
+									"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJlOWYxODY1Mi00OThkLTQyMDQtYjBkZi04NzY4ZGFlYjMyZjciLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDEiLCJhZG1pbiI6ZmFsc2UsInRydXN0ZWRfbWVtYmVyIjpmYWxzZSwibmJmIjoxNzY1MDk5NTY1LCJleHAiOjE3NjUxMjgzNjUsImlhdCI6MTc2NTA5OTU2NSwiaXNzIjoiaHR0cHM6Ly9pZC5uaWNrY2hhcHNhcy5jb20iLCJhdWQiOiJodHRwczovL21vdmllcy5uaWNrY2hhcHNhcy5jb20ifQ.KP9maYzq-TqtUW7_MIZ0dWRpJHjyonXAfqurwQ9HFgk",
+									"disabled": true
+								}
 							]
 						}
 					},
@@ -220,7 +197,10 @@
 					},
 					"request": {
 						"auth": {
-							"type": "noauth"
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkNjM3YmJmYi0wYTE4LTQwYjktYjBkZi1lYTQ4MDkyNGY1ZTEiLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDIiLCJhZG1pbiI6dHJ1ZSwidHJ1c3RlZF9tZW1iZXIiOnRydWUsIm5iZiI6MTc2NTI3MDM1NiwiZXhwIjoxNzY1Mjk5MTU2LCJpYXQiOjE3NjUyNzAzNTYsImlzcyI6Imh0dHBzOi8vaWQubmlja2NoYXBzYXMuY29tIiwiYXVkIjoiaHR0cHM6Ly9tb3ZpZXMubmlja2NoYXBzYXMuY29tIn0.Q1dceslTI1xL1GfCtBajq787FbEDPSRoS3ik2QH-wg0"
+							}
 						},
 						"method": "GET",
 						"header": [],
@@ -233,19 +213,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "https://localhost:5001/api/ratings/me",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5001",
-							"path": [
-								"api",
-								"ratings",
-								"me"
-							]
-						}
+						"url": "{{base}}/api/ratings/me"
 					},
 					"response": []
 				},
@@ -253,28 +221,36 @@
 					"name": "Delete rating",
 					"request": {
 						"auth": {
-							"type": "noauth"
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5ZDY1Y2JkYi0xY2IxLTQ5OWEtODQ5ZS00YWFlMGU0OTNmNDEiLCJzdWIiOiJuaWNrQG5pY2tjaGFwc2FzLmNvbSIsImVtYWlsIjoibmlja0BuaWNrY2hhcHNhcy5jb20iLCJ1c2VyaWQiOiJkODU2NmRlMy1iMWE2LTRhOWItYjg0Mi04ZTM4ODdhODJlNDIiLCJhZG1pbiI6ZmFsc2UsInRydXN0ZWRfbWVtYmVyIjpmYWxzZSwibmJmIjoxNzY1MTAyMTMzLCJleHAiOjE3NjUxMzA5MzMsImlhdCI6MTc2NTEwMjEzMywiaXNzIjoiaHR0cHM6Ly9pZC5uaWNrY2hhcHNhcy5jb20iLCJhdWQiOiJodHRwczovL21vdmllcy5uaWNrY2hhcHNhcy5jb20ifQ.KQpdXwS1H_8Wbv-mJJGaeCS2_2Up3Dgvj8AM8xy6uwE"
+							}
 						},
 						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "https://localhost:5001/api/movies/{id}/ratings",
-							"protocol": "https",
-							"host": [
-								"localhost"
-							],
-							"port": "5001",
-							"path": [
-								"api",
-								"movies",
-								"{id}",
-								"ratings"
-							]
-						}
+						"header": [
+							{
+								"key": "",
+								"value": "Bearer ",
+								"type": "text"
+							}
+						],
+						"url": "{{base}}/api/movies/e73cef79-3b86-4ce8-9e4d-27f4e2b2ce7d/ratings"
 					},
 					"response": []
 				}
 			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "identity-base",
+			"value": "",
+			"type": "default"
 		}
 	]
 }
